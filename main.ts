@@ -15,11 +15,13 @@ const alert = readFileSync(join(here, "entry.txt"), "utf8")
 // The brief asks for exactly three words before the parenthesis.
 const beforeParen = alert.split("(")[0].trim();
 const wordCount = beforeParen === "" ? 0 : beforeParen.split(/\s+/).length;
+const reason = alert.slice(alert.indexOf("(") + 1, -1).trim();
 if (
   alert.length < 1 ||
   alert.length > 140 ||
   alert.includes("\n") ||
   wordCount !== 3 ||
+  reason.length < 1 ||
   !alert.endsWith(")")
 ) {
   throw new Error(
